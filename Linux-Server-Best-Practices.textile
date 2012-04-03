@@ -1,0 +1,98 @@
+h3. Geral
+* assim que criar um servidor, *crie uma conta de usuário não-root* (CentOS6 o comando é useradd [options] LOGIN)
+* *nunca* acesse como root
+* *não tenha* uma senha de root de fácil memorização
+* *utilize o sudo* somente quando estritamente necessário
+
+h3. Definindo o fuso-horário:
+* <pre><code>sudo ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime</code></pre>
+* <pre><code>ls -l /etc/localtime</code></pre>
+* <pre><code>lrwxrwxrwx 1 root root 37 Mar 12 12:16 /etc/localtime -> /usr/share/zoneinfo/America/Sao_Paulo</code></pre>
+
+h3. SSH
+* para acessar seu servidor sem senha:
+
+LOCAL:
+## crie um par de chaves para seu computador:
+*** <pre><code>ssh-keygen</code></pre>
+## copie sua chave *pública*:
+*** <pre><code>scp ~/.ssh/id_rsa.pub alias:/tmp</code></pre>
+*** <pre><code>ssh alias "mkdir .ssh; cat /tmp/id_rsa.pub >> .ssh/authorized_keys"</code></pre>
+
+REMOTO:
+## ajuste as permissões:
+*** <pre><code>chmod 600 ~/.ssh/authorized_keys</code></pre>
+*** <pre><code>chmod 711 ~/.ssh</code></pre>
+
+* para a conexão SSH parar de 'travar':
+## edite o arquivo /etc/ssh/sshd_config
+*** descomente estas linhas, altere o valor de ClientAliveInterval e reinicie o serviço: <pre><code>TCPKeepAlive yes</code></pre><pre><code>ClientAliveInterval 30</code></pre><pre><code>service sshd restart</code></pre>
+
+* para criar aliases para suas máquinas:
+## adicione uma entrada para cada máquina no arquivo ~/.ssh/config no seguinte formato:
+<pre><code>	Host <<nome_curto_para_seu_servidor 1>>
+	  HostName <<ip_do_seu_servidor 1>>
+	  User <<login_do_seu_servidor 1>>
+	Host <<nome_curto_para_seu_servidor 2>>
+	  HostName <<ip_do_seu_servidor 2>>
+	  User <<login_do_seu_servidor 2>>
+</code></pre>
+## para acessar seu servidor utilize o alias criado acima:
+*** acessando o terminal remoto:
+<pre><code>ssh alias</code></pre>
+*** copiando um arquivo local para o remoto:
+<pre><code>scp /tmp/arquivo.txt alias:/var/www</code></pre>
+*** copiando um arquivo remoto para o local:
+<pre><code>scp alias:/home/user/.bashrc /tmp</code></pre>
+*** bônus: no Mac, alguns programas entendem estes aliases, não sendo necessário digitar login/senha! (ex.: Coda, Transmit, ...)
+*** bônus 2: caso esteja usando cloudflare, não utilize o nome do seu domínio diretamente, utilize "direct.seudominio.com.br"
+
+h3. APACHE
+* virtual domains (sub-domínios e domínios diferentes)
+* rails (mod-passenger)
+* fazendo deploy com git
+
+h3. VARNISH
+* não deixe seu apache escutando na porta 80, essa é uma tarefa para o varnish!
+
+h3. GIT
+
+h3. SCREEN
+* instale no CentOS: <pre><code>sudo yum install screen</code></pre>
+* CTRL = ^
+** <pre><code>^A ?</code></pre>mostra o help
+** <pre><code>^A A</code></pre>troca o nome da sessão
+** <pre><code>^A c</code></pre>cria uma nova sessão
+** <pre><code>^A "</code></pre>lista todas as sessões
+** <pre><code>^A espaço</code></pre>vai pra sessão seguinte
+** <pre><code>^A d</code></pre>sai do screen, mantendo as sessões ativas. Troque de computador e dê: screen -r e voilá, sua sessão está é restaurada!
+** <pre><code>^A [</code></pre>scroll pelo histórico da janela. Enter marca o início, Enter marca o fim e copia.
+** <pre><code>^A ]</code></pre>cola o que foi copiado acima
+
+h3. PHP
+* utilize o pacote 'php-eaccelerator' do repositório REMI:
+php-eaccelerator-0.9.6.1-10.el6.remi.x86_64
+* para entender como funciona o eaccelerator, "leia este link":http://www.dedicated-resources.com/guide/128/eAccelerator-for-PHP.html
+
+
+h2. Rackspace - específico
+* tire proveito dos seus 12 meses de uso 'gratuito' e espalhe-se para entender o comportamento do seu serviço: "o BD tá sobrecarregado? o web server tá usando muita memória?". Utilize um serviço por servidor, depois migre os serviços para máquinas compartilhadas antes de começar a doer no bolso ;)
+* depois que entender e otimizar, aí você junta os serviços de forma coerente
+* recomendo instalar a versão 6 do CentOS
+* siga as recomendações gerais acima!
+## instale o pacote de 'extras' ("Link":http://www.rackspace.com/knowledge_center/node/2120 para o KB da Rackspace):
+<pre><code>sudo rpm -Uvh http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-5.noarch.rpm</code></pre>
+## instale o repositório 'remi', para versões mais novas de php, varnish, etc:
+<pre><code>sudo rpm -Uvh http://rpms.famillecollet.com/enterprise/remi-release-6.rpm</code></pre>
+## habilite o repositório 'remi', editando o arquivo '/etc/yum.repos.d/remi.repo' e trocando "enabled=0" por "enabled=1" na sessão [remi]
+## atualize seu servidor:
+<pre><code>sudo yum -y update</code></pre>
+* abra portas (por ex, 80) no firewall. Adicione esta linha no arquivo /etc/sysconfig/iptables *abaixo* da linha que abre a porta 22 (ssh) *a ordem é importante!*, e em seguida reinicie o serviço iptables. Para quem usa SSL, é necessário abrir a porta 443 também.. <pre><code>-A INPUT -m state --state NEW -m tcp -p tcp --dport 80 -j ACCEPT</code></pre>
+<pre><code>-A INPUT -m state --state NEW -m tcp -p tcp --dport 443 -j ACCEPT</code></pre>
+<pre><code>service iptables restart</code></pre>
+* *sempre utilize o IP interno entre as máquinas*, por exemplo para acessar seu BD ou um message queue. Lembre-se: *o tráfego entre IP's internos é gratuito*.
+
+h2. Monitoração
+
+(*Indispensável*) "Airbrake":http://airbrakeapp.com/
+"New Relic":http://newrelic.com/
