@@ -10,6 +10,7 @@ h3. Definindo o fuso-horário:
 * <pre><code>lrwxrwxrwx 1 root root 37 Mar 12 12:16 /etc/localtime -> /usr/share/zoneinfo/America/Sao_Paulo</code></pre>
 
 h3. SSH
+* "Este guia":http://help.github.com/set-up-git-redirect/ pode ajudar
 * para acessar seu servidor sem senha:
 
 LOCAL:
