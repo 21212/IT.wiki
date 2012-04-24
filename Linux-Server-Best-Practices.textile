@@ -1,4 +1,4 @@
-h3. Geral
+h2. Geral
 * assim que criar um servidor, *crie uma conta de usuário não-root* (CentOS6 o comando é useradd [options] LOGIN)
 * *nunca* acesse como root
 * *não tenha* uma senha de root de fácil memorização
@@ -11,16 +11,15 @@ h3. Definindo o fuso-horário:
 
 h3. SSH
 * "Este guia":http://help.github.com/set-up-git-redirect/ pode ajudar
-* para acessar seu servidor sem senha:
 
-LOCAL:
+h4. *LOCAL* (acessando seu servidor sem senha)
 ## crie um par de chaves para seu computador:
 *** <pre><code>ssh-keygen</code></pre>
 ## copie sua chave *pública*:
 *** <pre><code>scp ~/.ssh/id_rsa.pub alias:/tmp</code></pre>
 *** <pre><code>ssh alias "mkdir .ssh; cat /tmp/id_rsa.pub >> .ssh/authorized_keys"</code></pre>
 
-REMOTO:
+h4. *REMOTO* (acessando seu servidor sem senha)
 ## ajuste as permissões:
 *** <pre><code>chmod 600 ~/.ssh/authorized_keys</code></pre>
 *** <pre><code>chmod 711 ~/.ssh</code></pre>
@@ -56,7 +55,14 @@ h3. APACHE
 h3. VARNISH
 * não deixe seu apache escutando na porta 80, essa é uma tarefa para o varnish!
 
+h3. NGINX
+(todo) - wordpress.conf, passenger, etc
+
 h3. GIT
+(todo) - working locally, setting up a gitosis server
+
+h3. TMUX
+(todo) - get rid of screen
 
 h3. SCREEN
 * instale no CentOS: <pre><code>sudo yum install screen</code></pre>
@@ -75,7 +81,6 @@ h3. PHP
 php-eaccelerator-0.9.6.1-10.el6.remi.x86_64
 * para entender como funciona o eaccelerator, "leia este link":http://www.dedicated-resources.com/guide/128/eAccelerator-for-PHP.html
 
-
 h2. Rackspace - específico
 * tire proveito dos seus 12 meses de uso 'gratuito' e espalhe-se para entender o comportamento do seu serviço: "o BD tá sobrecarregado? o web server tá usando muita memória?". Utilize um serviço por servidor, depois migre os serviços para máquinas compartilhadas antes de começar a doer no bolso ;)
 * depois que entender e otimizar, aí você junta os serviços de forma coerente
@@ -88,9 +93,10 @@ h2. Rackspace - específico
 ## habilite o repositório 'remi', editando o arquivo '/etc/yum.repos.d/remi.repo' e trocando "enabled=0" por "enabled=1" na sessão [remi]
 ## atualize seu servidor:
 <pre><code>sudo yum -y update</code></pre>
-* abra portas (por ex, 80) no firewall. Adicione esta linha no arquivo /etc/sysconfig/iptables *abaixo* da linha que abre a porta 22 (ssh) *a ordem é importante!*, e em seguida reinicie o serviço iptables. Para quem usa SSL, é necessário abrir a porta 443 também.. <pre><code>-A INPUT -m state --state NEW -m tcp -p tcp --dport 80 -j ACCEPT</code></pre>
-<pre><code>-A INPUT -m state --state NEW -m tcp -p tcp --dport 443 -j ACCEPT</code></pre>
-<pre><code>service iptables restart</code></pre>
+* abra portas (por ex, 80) no firewall. Adicione esta linha no arquivo /etc/sysconfig/iptables *abaixo* da linha que abre a porta 22 (ssh) *a ordem é importante!*, e em seguida reinicie o serviço iptables. Para quem usa SSL, é necessário abrir a porta 443 também.
+*** <pre><code>-A INPUT -m state --state NEW -m tcp -p tcp --dport 80 -j ACCEPT</code></pre>
+*** <pre><code>-A INPUT -m state --state NEW -m tcp -p tcp --dport 443 -j ACCEPT</code></pre>
+*** <pre><code>service iptables restart</code></pre>
 * *sempre utilize o IP interno entre as máquinas*, por exemplo para acessar seu BD ou um message queue. Lembre-se: *o tráfego entre IP's internos é gratuito*.
 
 h2. Monitoração
