@@ -5,4 +5,6 @@ Welcome to the 21212's IT wiki!
 
 [Ruby & Rails Resources](https://github.com/21212/IT/wiki/Ruby-&-Rails-resources)
 
+[Google Analytics - Tips](https://github.com/21212/IT/wiki/Google-Analytics---Tips)
+
 ***
