@@ -1,3 +1,8 @@
+Five Common Rails Mistakes
+
+http://www.mikeperham.com/2012/05/05/five-common-rails-mistakes/?utm_source=rubyweekly&utm_medium=email
+
+***
 On Thursday, May 10, 2012 at 11:32 AM, Timothy High wrote:
 
 Recomendo os Ruby Koans pra quem quer aprender Ruby na prática:
