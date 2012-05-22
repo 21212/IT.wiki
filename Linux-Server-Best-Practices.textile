@@ -87,7 +87,7 @@ h2. Rackspace - específico
 * recomendo instalar a versão 6 do CentOS
 * siga as recomendações gerais acima!
 ## instale o pacote de 'extras' ("Link":http://www.rackspace.com/knowledge_center/node/2120 para o KB da Rackspace):
-<pre><code>sudo rpm -Uvh http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-5.noarch.rpm</code></pre>
+<pre><code>sudo rpm -Uvh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-6.noarch.rpm</code></pre>
 ## instale o repositório 'remi', para versões mais novas de php, varnish, etc:
 <pre><code>sudo rpm -Uvh http://rpms.famillecollet.com/enterprise/remi-release-6.rpm</code></pre>
 ## habilite o repositório 'remi', editando o arquivo '/etc/yum.repos.d/remi.repo' e trocando "enabled=0" por "enabled=1" na sessão [remi]
