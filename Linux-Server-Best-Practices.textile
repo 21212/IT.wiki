@@ -102,4 +102,4 @@ h2. Rackspace - específico
 h2. Monitoração
 
 (*Indispensável*) "Airbrake":http://airbrakeapp.com/
-"New Relic":http://newrelic.com/
+(*Indispensável*) "New Relic":http://newrelic.com/rackspace/
