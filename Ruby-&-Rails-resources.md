@@ -1,8 +1,8 @@
 ## Tutoriais
-http://railscasts.com/episodes/310-getting-started-with-rails
-http://railscasts.com/episodes/318-upgrading-to-rails-3-2
-http://railscasts.com/episodes/328-twitter-bootstrap-basics
-http://railscasts.com/episodes/284-active-admin
+* http://railscasts.com/episodes/310-getting-started-with-rails
+* http://railscasts.com/episodes/318-upgrading-to-rails-3-2
+* http://railscasts.com/episodes/328-twitter-bootstrap-basics
+* http://railscasts.com/episodes/284-active-admin
 
 ## Five Common Rails Mistakes
 http://www.mikeperham.com/2012/05/05/five-common-rails-mistakes/?utm_source=rubyweekly&utm_medium=email
