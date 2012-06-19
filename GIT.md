@@ -2,4 +2,4 @@
 - [Github workflow](http://scottchacon.com/2011/08/31/github-flow.html)
 
 ## Servers
-- [Instalando Gitosis no seu servidor](https://github.com/21212/IT/wiki/Installing-a-gitosis-server)
+- [Instalando Gitosis no seu servidor](https://github.com/21212/IT/wiki/Instalando-o-Gitosis-no-seu-servidor)
