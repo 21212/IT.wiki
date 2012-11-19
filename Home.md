@@ -11,3 +11,6 @@ Welcome to the 21212's IT wiki!
 
 ### GIT
 <https://github.com/21212/IT/wiki/GIT>
+
+### Deploy
+Guia simplificado de deployment com Capistrano <https://help.github.com/articles/deploying-with-capistrano>
