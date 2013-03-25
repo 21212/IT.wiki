@@ -6,3 +6,4 @@
 
 ## Documentações / Tutoriais
 - [Material gratuito disponibilizado pelo github](https://github.com/training/free)
+- [Try GIT, curso gratuito criado pela Codeschool](http://try.github.com/)
