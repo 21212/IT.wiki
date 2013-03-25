@@ -44,7 +44,4 @@ Em português
 Instalando um ambiente Ruby:
 http://blip.tv/akitaonrails/screencast-instalando-um-ambiente-ruby-6075097
 
-Bônus - Começando com Git:
-http://blip.tv/akitaonrails/screencast-come-ando-com-git-6074964
-
 abs,
