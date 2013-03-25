@@ -1,16 +1,13 @@
-Welcome to the 21212's IT wiki!
+# Welcome to the 21212's IT wiki!
 
-### Linux Server Best Practices
-<http://github.com/21212/IT/wiki/Linux-Server-Best-Practices>
+## Servidores
 
-### Ruby & Rails Resources
-<https://github.com/21212/IT/wiki/Ruby-&-Rails-resources>
+- (wiki) [Linux Server Best Practices](http://github.com/21212/IT/wiki/Linux-Server-Best-Practices)
+- (wiki) [Google Analytics - Tips](https://github.com/21212/IT/wiki/Google-Analytics---Tips)
+- (wiki) [Gitosis - servidor gratuito de GIT](https://github.com/21212/IT/wiki/Instalando-o-Gitosis-no-seu-servidor)
 
-### Google Analytics - Tips
-<https://github.com/21212/IT/wiki/Google-Analytics---Tips>
+## Programação
 
-### GIT
-<https://github.com/21212/IT/wiki/GIT>
-
-### Deploy
-Guia simplificado de deployment com Capistrano <https://help.github.com/articles/deploying-with-capistrano>
+- (wiki) [Ruby & Rails Resources](https://github.com/21212/IT/wiki/Ruby-&-Rails-resources)
+- (wiki) [GIT](https://github.com/21212/IT/wiki/GIT)
+- (ext.) [Guia simplificado de deployment com Capistrano](https://help.github.com/articles/deploying-with-capistrano)
