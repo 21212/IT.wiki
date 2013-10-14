@@ -1,4 +1,4 @@
-O gitosis é um componente que facilita a gerência de acesso aos seus projetos GIT.
+O gitolite é um componente que facilita a gerência de acesso aos seus projetos GIT.
 
 ## Instalação
 
