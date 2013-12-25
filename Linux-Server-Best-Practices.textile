@@ -5,9 +5,13 @@ h2. Geral
 * *utilize o sudo* somente quando estritamente necessário
 
 h3. Definindo o fuso-horário:
-* <pre><code>sudo ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime</code></pre>
+* <pre><code>sudo ln -sf /usr/share/zoneinfo/Brazil/East /etc/localtime</code></pre>
 * <pre><code>ls -l /etc/localtime</code></pre>
-* <pre><code>lrwxrwxrwx 1 root root 37 Mar 12 12:16 /etc/localtime -> /usr/share/zoneinfo/America/Sao_Paulo</code></pre>
+* <pre><code>lrwxrwxrwx 1 root root 37 Mar 12 12:16 /etc/localtime -> /usr/share/zoneinfo/Brazil/East</code></pre>
+* Edite o arquivo <pre><code>/etc/sysconfig/clock</code></pre> trocando:
+<pre><code>ZONE="UTC"</code></pre>
+* por:
+<pre><code>ZONE="Brazil/East"</code></pre>
 
 h3. SSH
 * "Este guia":http://help.github.com/set-up-git-redirect/ pode ajudar
