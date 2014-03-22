@@ -13,6 +13,17 @@ h3. Definindo o fuso-horário:
 * por:
 <pre><code>ZONE="Brazil/East"</code></pre>
 
+h3. Swap
+Se o servidor não possuir swap, essa é uma receita de bolo para criar um arquivo de swap de 1Gb na pasta raíz:
+* <pre><code>sudo dd if=/dev/zero of=/swapfile1 bs=1024 count=1048576</code></pre>
+* <pre><code>sudo mkswap /swapfile1</code></pre>
+* <pre><code>sudo chown root:root /swapfile1</code></pre>
+* <pre><code>sudo chmod 0600 /swapfile1</code></pre>
+* <pre><code>sudo swapon /swapfile1</code></pre>
+* <pre><code>sudo vim /etc/fstab</code></pre>
+E adicione esta linha ao final do arquivo:
+<pre><code>/swapfile1 swap swap defaults 0 0</code></pre>
+
 h3. SSH
 * "Este guia":http://help.github.com/set-up-git-redirect/ pode ajudar
 
