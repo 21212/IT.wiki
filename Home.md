@@ -10,6 +10,7 @@
 ## Programação
 
 <!-- - (wiki) [TMUX, gerenciando várias sessões em uma só janela]() -->
+- (wiki) [Facebook connect](https://github.com/21212/IT/wiki/Facebook-connect)
 - (wiki) [Ruby & Rails Resources](https://github.com/21212/IT/wiki/Ruby-&-Rails-resources)
 - (wiki) [GIT](https://github.com/21212/IT/wiki/GIT)
 - (ext.) [Guia simplificado de deployment com Capistrano](https://help.github.com/articles/deploying-with-capistrano)
