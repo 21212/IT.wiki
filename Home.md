@@ -6,6 +6,7 @@
 - (wiki) [Google Analytics - Tips](https://github.com/21212/IT/wiki/Google-Analytics---Tips)
 - (wiki) [Gitosis - servidor gratuito de GIT](https://github.com/21212/IT/wiki/Instalando-o-Gitosis-no-seu-servidor)
 - (wiki) [Gitolite - agora que o gitosis foi descontinuado](https://github.com/21212/IT/wiki/Gitolite)
+- (ext.) [Tunando a rede do server Linux](http://www.nateware.com/linux-network-tuning-for-2013.html)
 
 ## Programação
 
