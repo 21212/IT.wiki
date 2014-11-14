@@ -5,27 +5,31 @@ h2. Geral
 * *utilize o sudo* somente quando estritamente necessário
 
 h3. Definindo o fuso-horário:
-* <pre><code>sudo ln -sf /usr/share/zoneinfo/Brazil/East /etc/localtime</code></pre>
-* <pre><code>ls -l /etc/localtime</code></pre>
-* <pre><code>lrwxrwxrwx 1 root root 37 Mar 12 12:16 /etc/localtime -> /usr/share/zoneinfo/Brazil/East</code></pre>
+```sh
+sudo ln -sf /usr/share/zoneinfo/Brazil/East /etc/localtime
+```
 * Edite o arquivo <pre><code>/etc/sysconfig/clock</code></pre> trocando:
 <pre><code>ZONE="UTC"</code></pre>
 * por:
 <pre><code>ZONE="Brazil/East"</code></pre>
 
 h4. Ubuntu
-* <pre><code>sudo dpkg-reconfigure tzdata</code></pre>
+```sh
+sudo dpkg-reconfigure tzdata
+```
 
 h3. Swap
 Se o servidor não possuir swap, essa é uma receita de bolo para criar um arquivo de swap de 1Gb na pasta raíz:
-* <pre><code>sudo dd if=/dev/zero of=/swapfile1 bs=1024 count=1048576</code></pre>
-* <pre><code>sudo mkswap /swapfile1</code></pre>
-* <pre><code>sudo chown root:root /swapfile1</code></pre>
-* <pre><code>sudo chmod 0600 /swapfile1</code></pre>
-* <pre><code>sudo swapon /swapfile1</code></pre>
-* <pre><code>sudo vim /etc/fstab</code></pre>
+```sh
+sudo fallocate -l 1G /swapfile1
+sudo mkswap /swapfile1
+sudo chown root:root /swapfile1
+sudo chmod 0600 /swapfile1
+sudo swapon /swapfile1
+sudo vim /etc/fstab
+```
 E adicione esta linha ao final do arquivo:
-<pre><code>/swapfile1 swap swap defaults 0 0</code></pre>
+<pre><code>/swapfile1 none swap sw 0 0</code></pre>
 
 h3. SSH
 * "Este guia":http://help.github.com/set-up-git-redirect/ pode ajudar
