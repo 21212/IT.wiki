@@ -21,15 +21,13 @@ sudo dpkg-reconfigure tzdata
 h3. Swap
 Se o servidor não possuir swap, essa é uma receita de bolo para criar um arquivo de swap de 1Gb na pasta raíz:
 ```sh
-sudo fallocate -l 1G /swapfile1
+sudo fallocate -l 2G /swapfile1
 sudo mkswap /swapfile1
 sudo chown root:root /swapfile1
 sudo chmod 0600 /swapfile1
 sudo swapon /swapfile1
-sudo vim /etc/fstab
+echo "/swapfile1 none swap sw 0 0" | sudo tee -a /etc/fstab
 ```
-E adicione esta linha ao final do arquivo:
-<pre><code>/swapfile1 none swap sw 0 0</code></pre>
 
 h3. SSH
 * "Este guia":http://help.github.com/set-up-git-redirect/ pode ajudar
